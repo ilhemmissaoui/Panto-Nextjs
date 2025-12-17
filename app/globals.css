@@ -1,26 +1,30 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.section-container {
+  @apply max-w-screen-2xl container mx-auto py-6 px-4;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply transition-colors duration-300;
+}
+
+.dark {
+  @apply bg-gray-900 text-white;
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  background-color: white;
+  color: black;
+  font-size: 1.125rem;
+  border: 1px solid #e58411;
+  transition: all 0.3s ease;
+}
+
+.swiper-button-prev:hover::after,
+.swiper-button-next:hover::after {
+  background-color: #e58411;
+  color: white;
 }
